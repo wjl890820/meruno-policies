@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Meruno STG — Internal Tester Notice (stg-2026-12-05-v1)</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC",sans-serif;line-height:1.65;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1d1d1f;background:#fff}
+h1{font-size:1.35rem}h2{font-size:1.15rem;margin-top:2.2rem;border-top:1px solid #ddd;padding-top:1.2rem}
+li{margin:.35rem 0}code{font-size:.9em;background:#f3f3f3;padding:0 .2em;border-radius:3px}
+@media (prefers-color-scheme:dark){body{color:#e8e8e8;background:#111}code{background:#2a2a2a}h2{border-color:#333}}
+</style>
+</head>
+<body>
+<h1>Meruno STG — Internal Tester Notice / 内部テスター向けのお知らせ / 内部测试说明</h1>
+<p><strong>Version / バージョン / 版本:</strong> <code>stg-2026-12-05-v1</code></p>
+<section lang="en">
+<h2>English</h2>
+<p><strong>Provided by:</strong> the developer of Meruno, an individual developer in Japan (contact: meruno.app@gmail.com).</p>
+<p><strong>Applies to:</strong> only the internal test app <strong>"Meruno STG"</strong> (bundle <code>com.receiptscannerapp.app.staging</code>, Build 162 staging variant). It is used only by the developer, with dedicated test accounts, in the iOS Simulator on the developer's computer and on test devices registered for the test app (if any). It does <strong>not</strong> apply to the public Meruno app or the production service.</p>
+<p><strong>This version (v1)</strong> covers receipt reading, item classification, usage limits and consent in the test app. <strong>Sign in with Apple, cloud backup and in-app account deletion are not enabled in v1.</strong> Before any of them is enabled, a new version of this notice will be published and consent will be asked again.</p>
+<ol>
+<li><strong>Test environment.</strong> Meruno STG connects only to Meruno's separate <strong>test</strong> environment (Meruno-Staging). It is built so that it cannot connect to the production service: both the build and the app refuse any other server.
+</li>
+<li><strong>Mock AI — no Google Gemini.</strong> In this environment, receipt reading and item classification are answered by a <strong>mock AI service</strong> that returns synthetic test results. The test environment has no Google Gemini credentials and is configured to refuse real AI providers, so <strong>your test photos and product names are not sent to Google Gemini or any other real AI provider.</strong> Recognition results therefore do not reflect your photo.
+</li>
+<li><strong>What is processed.</strong> So that the flows can be tested, the test environment on Supabase processes:
+<ul>
+<li>test photos and product information;
+</li>
+<li>a test account created by anonymous sign-in (it has no e-mail address or phone number, but it does have a unique account ID);
+</li>
+<li>a hash of the device ID;
+</li>
+<li>usage-limit and cost records;
+</li>
+<li>records of receipt-reading runs and their usage;
+</li>
+<li>technical logs.
+</li>
+</ul>
+<p>A hashed identifier can still be linked to a particular account or device; it is <strong>not anonymised data</strong>. Sign in with Apple and cloud backup are switched off in v1, so no Apple account data and no cloud backup data are processed. Use <strong>made-up (synthetic) test receipts only</strong>; do not photograph real receipts or documents that contain personal information.</p>
+</li>
+<li><strong>Consent in the test app.</strong> In the test app, the privacy link in the consent screens opens <strong>this notice</strong> (the version shown above), not the Meruno Privacy Policy. Consent given in the test app:
+<ul>
+<li>is recorded against this notice's version and content fingerprint (hash);
+</li>
+<li>is valid <strong>only in the test environment</strong>;
+</li>
+<li><strong>cannot be carried over</strong> to the public app or the production service. The public app asks for consent separately under its own privacy policy.
+</li>
+</ul>
+<p>If this notice is not approved, not published or cannot be verified, the test app accepts no consent and keeps the consent-dependent features off.</p>
+</li>
+<li><strong>AI availability.</strong> AI features in the test environment (answered by the mock, point 2) are normally <strong>paused</strong> and are switched on only during test windows that the developer has explicitly approved.
+</li>
+<li><strong>Account deletion.</strong> In-app account deletion (<strong>Settings › Delete account</strong>) is <strong>not yet enabled</strong> in the test app. Before it is enabled, a new version of this notice will be published.
+</li>
+<li><strong>Test data clean-up.</strong> Until in-app deletion is enabled, the developer removes dedicated test accounts with an administrator procedure. For each run, the developer confirms the exact test accounts, deletes their account records in the test environment, and checks the result before and after.
+<ul>
+<li><strong>Deleted with the accounts:</strong> data tied to them through database links, for example sign-in sessions, usage-limit and cost detail records, AI category results, and any receipts or product records stored for them in the test environment.
+</li>
+<li><strong>No deletion record:</strong> this procedure does <strong>not</strong> create a separate deletion record (deletion ledger).
+</li>
+<li><strong>Not removed by this procedure</strong> (handled under their own rules):
+<ul>
+<li>cost records that are not linked to any account, and daily totals without account or device identifiers, kept for budget control (<strong>planned period 400 days; the automatic clean-up is not yet running</strong>);
+</li>
+<li>receipt-reading run and usage records. Some of them use the account ID or a hash of it as a key without a database link to the account. Their automatic clean-up is <strong>not yet running</strong>;
+</li>
+<li>technical logs.
+</li>
+</ul>
+</li>
+<li><strong>Supabase logs:</strong> under the test environment's current Supabase plan, Supabase's API and database logs are retained for 1 day. This does not mean that other logs or other records held by the provider are deleted within 1 day.
+</li>
+<li><strong>Backups:</strong> the current plan includes no automatic database backups and no point-in-time recovery. Exports or backups the developer has made manually (if any) are not Supabase backups and are kept under the developer's control.
+</li>
+<li>We do not promise that every technical trace disappears immediately.
+</li>
+</ul>
+<p><strong>Data on your device:</strong> uninstalling the app removes the app and most of its data, but not necessarily everything. A device identifier stored in the iOS Keychain can remain after uninstalling, and copies can remain in iCloud or computer backups of the device. In the iOS Simulator, erasing the simulated device removes all of its data.</p>
+</li>
+<li><strong>Questions, requests and feedback.</strong> For questions or requests about your test data, contact meruno.app@gmail.com. <strong>The in-app feedback function is not available in the test app</strong>; please send feedback to the same address by e-mail.
+</li>
+<li><strong>Scope of this notice and your rights.</strong> This notice applies <strong>on its own</strong> to the test app and the test environment. It does not rely on, and is not, the Meruno Privacy Policy for the public app (which is being revised and has not been approved). Your rights concerning your personal data under applicable law (for example, requests for disclosure, correction, suspension of use or deletion under Japan's Act on the Protection of Personal Information) are not limited by this notice; send such requests to the address in point 8.
+</li>
+</ol>
+</section>
+<section lang="ja">
+<h2>日本語</h2>
+<p><strong>提供者：</strong> Meruno の開発者（日本の個人開発者。連絡先：meruno.app@gmail.com）</p>
+<p><strong>対象：</strong> 社内テストアプリ <strong>「Meruno STG」</strong>（バンドル <code>com.receiptscannerapp.app.staging</code>、Build 162 ステージング版）のみ。開発者が、専用のテストアカウントで、開発者のコンピュータ上の iOS シミュレータおよびテストアプリ用に登録したテスト端末（ある場合）でのみ使用します。公開版の Meruno アプリおよび本番サービスには <strong>適用されません</strong>。</p>
+<p><strong>本バージョン（v1）</strong> は、テストアプリにおけるレシート読み取り、商品分類、利用上限および同意を対象とします。<strong>Sign in with Apple、クラウドバックアップ、アプリ内のアカウント削除は、v1 では有効になっていません。</strong> これらのいずれかを有効にする前に、本お知らせの新しいバージョンを公開し、改めて同意を求めます。</p>
+<ol>
+<li><strong>テスト環境。</strong> Meruno STG は、Meruno の独立した <strong>テスト</strong> 環境（Meruno-Staging）にのみ接続します。本番サービスには接続できないように構成されており、ビルドとアプリの両方がそれ以外のサーバーを拒否します。
+</li>
+<li><strong>モック AI — Google Gemini は使用しません。</strong> この環境では、レシート読み取りと商品分類に対して、合成したテスト結果を返す <strong>モック AI サービス</strong> が応答します。テスト環境には Google Gemini の認証情報がなく、実際の AI 事業者を拒否するよう設定されているため、<strong>テスト写真や商品名が Google Gemini その他の実際の AI 事業者に送信されることはありません。</strong> そのため、認識結果は撮影した写真の内容を反映しません。
+</li>
+<li><strong>処理されるもの。</strong> フローを検証するため、Supabase 上のテスト環境は次のものを処理します。
+<ul>
+<li>テスト写真と商品情報
+</li>
+<li>匿名ログインで作成されたテストアカウント（メールアドレスや電話番号はありませんが、固有のアカウント ID があります）
+</li>
+<li>端末 ID のハッシュ
+</li>
+<li>利用上限・費用の記録
+</li>
+<li>レシート読み取りの実行と利用の記録
+</li>
+<li>技術ログ
+</li>
+</ul>
+<p>ハッシュ化された識別子も特定のアカウントや端末と結び付けられる場合があり、<strong>匿名化されたデータではありません</strong>。v1 では Sign in with Apple とクラウドバックアップが無効のため、Apple アカウントのデータやクラウドバックアップのデータは処理されません。<strong>架空のテスト用レシートのみ</strong> を使用し、実際のレシートや個人情報を含む書類は撮影しないでください。</p>
+</li>
+<li><strong>テストアプリでの同意。</strong> テストアプリの同意画面にあるプライバシーのリンクは、Meruno プライバシーポリシーではなく <strong>本お知らせ</strong>（上記のバージョン）を開きます。テストアプリで行った同意は、次のとおり扱われます。
+<ul>
+<li>本お知らせのバージョンと内容の指紋（ハッシュ）に紐づけて記録されます。
+</li>
+<li><strong>テスト環境でのみ有効</strong> です。
+</li>
+<li>公開版アプリや本番サービスに <strong>引き継がれることはありません</strong>。公開版アプリでは、そのプライバシーポリシーに基づいて別途同意を求めます。
+</li>
+</ul>
+<p>本お知らせが承認・公開されていない場合や内容を確認できない場合、テストアプリは同意を受け付けず、同意を必要とする機能は無効のままです。</p>
+</li>
+<li><strong>AI の利用可否。</strong> テスト環境の AI 機能（第 2 項のモックが応答します）は通常 <strong>停止</strong> しており、開発者が明示的に承認したテスト時間帯にのみ有効になります。
+</li>
+<li><strong>アカウント削除。</strong> アプリ内のアカウント削除（<strong>設定 › アカウントを削除</strong>）は、テストアプリでは <strong>まだ有効になっていません</strong>。有効にする前に、本お知らせの新しいバージョンを公開します。
+</li>
+<li><strong>テストデータの整理。</strong> アプリ内の削除が有効になるまでは、開発者が管理者手順で専用テストアカウントを削除します。開発者は実施のたびに対象のテストアカウントを確認し、テスト環境にあるそれらのアカウントの記録を削除し、実施前後に結果を確認します。
+<ul>
+<li><strong>アカウントとともに削除されるもの：</strong> データベース上でそれらのアカウントに紐づくデータ（ログインセッション、利用上限・費用の明細記録、AI 分類結果、テスト環境に保存されたレシートや商品の記録など）。
+</li>
+<li><strong>削除記録：</strong> この手順では、別途の削除記録（削除台帳）は <strong>作成されません</strong>。
+</li>
+<li><strong>この手順では削除されないもの</strong>（それぞれのルールに従って扱われます）：
+<ul>
+<li>どのアカウントにも紐づかない費用記録と、アカウントや端末の識別子を含まない日次集計。予算管理のため保存します（<strong>保存期間の予定は 400 日、自動整理はまだ稼働していません</strong>）。
+</li>
+<li>レシート読み取りの実行と利用の記録。一部はアカウント ID またはそのハッシュをキーとして使用しますが、データベース上でアカウントと紐づいていません。自動整理は <strong>まだ稼働していません</strong>。
+</li>
+<li>技術ログ。
+</li>
+</ul>
+</li>
+<li><strong>Supabase のログ：</strong> テスト環境の現在の Supabase プランでは、Supabase の API ログとデータベースログの保存期間は 1 日です。これは、事業者が保有するその他のログや記録が 1 日以内に削除されることを意味するものではありません。
+</li>
+<li><strong>バックアップ：</strong> 現在のプランには、データベースの自動バックアップおよびポイントインタイムリカバリは含まれていません。開発者が手動で作成したエクスポートやバックアップ（ある場合）は Supabase のバックアップではなく、開発者の管理下で保管されます。
+</li>
+<li>すべての技術的痕跡が直ちに消えることはお約束できません。
+</li>
+</ul>
+<p><strong>端末内のデータ：</strong> アプリをアンインストールすると、アプリと大部分のデータは削除されますが、すべてが削除されるとは限りません。iOS のキーチェーンに保存された端末識別子はアンインストール後も残ることがあり、端末の iCloud バックアップやコンピュータ上のバックアップに写しが残ることがあります。iOS シミュレータでは、シミュレートされた端末を消去すると、そのデータはすべて削除されます。</p>
+</li>
+<li><strong>お問い合わせ・ご依頼・ご意見。</strong> テストデータに関するお問い合わせやご依頼は、meruno.app@gmail.com までご連絡ください。<strong>テストアプリではアプリ内のフィードバック機能を利用できません。</strong> ご意見は同じアドレスへメールでお送りください。
+</li>
+<li><strong>本お知らせの適用範囲と権利。</strong> 本お知らせは、テストアプリとテスト環境に <strong>単独で</strong> 適用されます。公開版アプリの Meruno プライバシーポリシー（改訂中で、承認されていません）に依拠するものではなく、それに代わるものでもありません。個人情報の保護に関する法律その他の適用法令に基づく個人データに関する権利（開示、訂正、利用停止、消去などの請求）は、本お知らせによって制限されません。これらの請求は第 8 項のアドレスまでお送りください。
+</li>
+</ol>
+</section>
+<section lang="zh-Hans">
+<h2>中文</h2>
+<p><strong>提供者：</strong> Meruno 开发者（日本的个人开发者；联系方式：meruno.app@gmail.com）</p>
+<p><strong>适用范围：</strong> 仅适用于内部测试应用 <strong>"Meruno STG"</strong>（bundle <code>com.receiptscannerapp.app.staging</code>，Build 162 staging 版本）。该应用仅由开发者使用专用测试账户，在开发者电脑上的 iOS 模拟器以及为测试应用登记的测试设备（如有）上使用。本说明 <strong>不适用于</strong> 公开版 Meruno 应用和正式服务。</p>
+<p><strong>本版本（v1）</strong> 涵盖测试应用中的小票读取、商品分类、使用额度和同意。<strong>通过 Apple 登录、云备份和应用内账户删除在 v1 中均未启用。</strong> 在启用其中任何一项之前，将发布本说明的新版本，并重新征求同意。</p>
+<ol>
+<li><strong>测试环境。</strong> Meruno STG 只连接 Meruno 独立的 <strong>测试</strong> 环境（Meruno-Staging）。其构建方式使其无法连接正式服务：构建与应用都会拒绝其他任何服务器。
+</li>
+<li><strong>Mock AI——不使用 Google Gemini。</strong> 在该环境中，小票读取和商品分类由返回合成测试结果的 <strong>Mock AI 服务</strong> 应答。测试环境没有 Google Gemini 凭据，并被配置为拒绝真实的 AI 服务商，因此 <strong>您的测试照片和商品名称不会发送给 Google Gemini 或任何真实的 AI 服务商。</strong> 识别结果因此并不反映您所拍照片的内容。
+</li>
+<li><strong>会处理的内容。</strong> 为测试流程，Supabase 上的测试环境会处理：
+<ul>
+<li>测试照片和商品信息；
+</li>
+<li>通过匿名登录创建的测试账户（没有电子邮件地址或电话号码，但有唯一的账户 ID）；
+</li>
+<li>设备 ID 的哈希；
+</li>
+<li>额度与成本记录；
+</li>
+<li>小票读取的运行与用量记录；
+</li>
+<li>技术日志。
+</li>
+</ul>
+<p>经过哈希处理的标识符仍可能与特定账户或设备相关联，<strong>并不是匿名化数据</strong>。v1 中通过 Apple 登录和云备份均已关闭，因此不会处理 Apple 账户数据或云备份数据。<strong>请只使用虚构的测试用小票</strong>，不要拍摄真实小票或含有个人信息的文件。</p>
+</li>
+<li><strong>测试应用中的同意。</strong> 在测试应用中，同意画面中的隐私链接打开的是 <strong>本说明</strong>（上方所示版本），而不是 Meruno 隐私政策。在测试应用中作出的同意：
+<ul>
+<li>会与本说明的版本及内容指纹（哈希）绑定记录；
+</li>
+<li><strong>仅在测试环境中有效</strong>；
+</li>
+<li><strong>不能迁移</strong> 到公开版应用或正式服务；公开版应用会依据其自身的隐私政策另行征求同意。
+</li>
+</ul>
+<p>如果本说明未获批准、未发布或无法验证，测试应用不会接受任何同意，依赖同意的功能保持关闭。</p>
+</li>
+<li><strong>AI 可用性。</strong> 测试环境的 AI 功能（由第 2 项的 Mock 应答）通常处于 <strong>暂停</strong> 状态，仅在开发者明确批准的测试时段开启。
+</li>
+<li><strong>账户删除。</strong> 应用内账户删除（<strong>设置 › 删除账户</strong>）在测试应用中 <strong>尚未启用</strong>。启用之前，将发布本说明的新版本。
+</li>
+<li><strong>测试数据清理。</strong> 在应用内删除启用之前，由开发者通过管理员流程删除专用测试账户：每次执行时，开发者确认具体的测试账户，删除这些账户在测试环境中的账户记录，并在执行前后核验结果。
+<ul>
+<li><strong>随账户一并删除：</strong> 在数据库中与这些账户关联的数据，例如登录会话、额度与成本明细记录、AI 分类结果，以及测试环境中为其保存的小票或商品记录。
+</li>
+<li><strong>删除记录：</strong> 该流程 <strong>不会</strong> 生成单独的删除记录（删除台账）。
+</li>
+<li><strong>该流程不会删除以下内容</strong>（按各自的规则处理）：
+<ul>
+<li>未与任何账户关联的成本记录，以及不含账户或设备标识的每日汇总，用于预算控制（<strong>计划保留期为 400 天，自动清理尚未运行</strong>）；
+</li>
+<li>小票读取的运行与用量记录。其中部分以账户 ID 或其哈希作为键，但在数据库中未与账户关联；其自动清理 <strong>尚未运行</strong>；
+</li>
+<li>技术日志。
+</li>
+</ul>
+</li>
+<li><strong>Supabase 日志：</strong> 在测试环境当前的 Supabase 套餐下，Supabase 的 API 日志和数据库日志保留 1 天；这并不意味着服务商持有的其他日志或记录会在 1 天内删除。
+</li>
+<li><strong>备份：</strong> 当前套餐不包含数据库自动备份，也不包含时间点恢复（PITR）。开发者手动创建的导出或备份（如有）不属于 Supabase 备份，由开发者自行保管。
+</li>
+<li>我们不承诺所有技术痕迹都会立即消失。
+</li>
+</ul>
+<p><strong>设备上的数据：</strong> 卸载应用会删除应用及其大部分数据，但不一定能删除全部。保存在 iOS 钥匙串中的设备标识符在卸载后可能仍然保留，设备的 iCloud 备份或电脑备份中也可能留有副本。在 iOS 模拟器中，抹掉模拟设备会删除其全部数据。</p>
+</li>
+<li><strong>疑问、请求与反馈。</strong> 如对测试数据有疑问或请求，请联系 meruno.app@gmail.com。<strong>测试应用中无法使用应用内反馈功能</strong>；请将反馈通过电子邮件发送至同一地址。
+</li>
+<li><strong>本说明的适用范围与您的权利。</strong> 本说明 <strong>独立</strong> 适用于测试应用和测试环境。它不依赖于、也不是公开版应用的 Meruno 隐私政策（该政策正在修订，尚未获批准）。您依据适用法律（例如日本《个人信息保护法》中关于披露、更正、停止使用或删除的请求）对个人数据享有的权利，不因本说明而受到限制；此类请求请发送至第 8 项的地址。
+</li>
+</ol>
+</section>
+</body>
+</html>

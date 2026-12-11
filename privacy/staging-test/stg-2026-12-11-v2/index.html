@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Meruno STG — Internal Tester Notice (stg-2026-12-11-v2)</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC",sans-serif;line-height:1.65;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1d1d1f;background:#fff}
+h1{font-size:1.35rem}h2{font-size:1.15rem;margin-top:2.2rem;border-top:1px solid #ddd;padding-top:1.2rem}
+li{margin:.35rem 0}code{font-size:.9em;background:#f3f3f3;padding:0 .2em;border-radius:3px}
+@media (prefers-color-scheme:dark){body{color:#e8e8e8;background:#111}code{background:#2a2a2a}h2{border-color:#333}}
+</style>
+</head>
+<body>
+<h1>Meruno STG — Internal Tester Notice / 内部テスター向けのお知らせ / 内部测试说明</h1>
+<p><strong>Version / バージョン / 版本:</strong> <code>stg-2026-12-11-v2</code></p>
+<section lang="en">
+<h2>English</h2>
+<p><strong>Provided by:</strong> the developer of Meruno, an individual developer in Japan (contact: meruno.app@gmail.com).</p>
+<p><strong>Applies to:</strong> only the internal test app <strong>"Meruno STG"</strong> (bundle <code>com.receiptscannerapp.app.staging</code>, staging builds that show this version). It is used only by the developer, with dedicated test accounts, in the iOS Simulator and on test devices registered for the test app. It does <strong>not</strong> apply to the public Meruno app or the production service, and it is <strong>not</strong> the Meruno Privacy Policy.</p>
+<p><strong>This version (v2)</strong> replaces v1 for builds that show it. It adds <strong>Sign in with Apple</strong>, <strong>cloud backup</strong>, <strong>in-app account deletion</strong> and <strong>in-app privacy requests</strong>, and states where the test data is stored and who handles it. Consent is asked again for this version. Only people aged <strong>18 or over</strong> may use the test app.</p>
+<ol>
+<li><strong>Test environment.</strong> For its own service, Meruno STG uses only Meruno's designated <strong>test</strong> back-end (Meruno-Staging). The build and the app refuse every other Meruno back-end, including the production service. This does not mean the app never contacts any other server: for example Apple's servers are contacted for Sign in with Apple (point 6), and links such as this notice open in the browser.
+</li>
+<li><strong>Mock AI — no Google Gemini.</strong> Receipt reading and item classification are answered by a <strong>mock AI service</strong> that returns synthetic results. The test environment has no Google Gemini credentials and refuses real AI providers, so <strong>test photos and product names are not sent to Google Gemini or any other real AI provider.</strong> AI features are normally <strong>paused</strong> and are switched on only in test windows the developer has approved.
+</li>
+<li><strong>What is processed.</strong> The test environment processes:
+<ul>
+<li>test photos and product information sent for reading (photos are not kept after reading; results may be cached under a hash);
+</li>
+<li>a test account created by anonymous sign-in (unique account ID). The app has no e-mail or phone sign-up and does not ask you for an e-mail address or phone number. An e-mail address reaches the developer only in these cases: the address Apple may put in its token if you link Sign in with Apple (point 6), and your address if you write to the developer by e-mail (point 11). The test environment also holds the e-mail addresses of the developer's own operator account and of some earlier developer test accounts; these are not tester data. The server refuses new e-mail accounts and refuses turning a test account into an e-mail account. An e-mail address that Apple provides is stored only as an attribute of the Apple link (point 6); it is <strong>not</strong> an e-mail sign-in, and it cannot be used to sign in with an e-mail code or a password;
+</li>
+<li>sign-in sessions of the account, including the <strong>IP address</strong> and the <strong>app / device information (user agent)</strong> sent with the sign-in;
+</li>
+<li>if you link it: your <strong>Apple user identifier</strong> and the other data contained in Apple's sign-in token (point 6);
+</li>
+<li>if cloud backup is on: copies of your test receipts and product decisions (point 7);
+</li>
+<li>a hash of the device ID; usage-limit and cost records; receipt-reading run and usage records;
+</li>
+<li>your consent records for AI reading and cloud backup and your 18+ confirmation (version, fingerprint, time); the consent to the provision abroad (point 4) is recorded on your device only (point 5);
+</li>
+<li>deletion requests, the deletion audit record, and privacy requests (points 8 and 9);
+</li>
+<li>technical logs.
+</li>
+</ul>
+<p>Hashed identifiers can still be linked to an account or device; they are <strong>not anonymised data</strong>. Use <strong>made-up (synthetic) test receipts only</strong>.</p>
+</li>
+<li><strong>Who handles the data, and where.</strong>
+<ul>
+<li><strong>Supabase Inc.</strong> (United States) operates the test environment for the developer, on Amazon Web Services. The test database is stored in <strong>Japan (Tokyo region)</strong>, and the app sets the server functions (for example receipt reading) to run in the Tokyo region; if that region is unavailable they stop instead of moving to another region. Requests reach the test environment through Cloudflare's network, which may carry them through locations outside Japan. This does not mean that all processing takes place only in Japan: Supabase and its sub-processors may access or process data from other countries (see below). The country where a company is based is not necessarily where the test data is stored or processed.
+</li>
+<li><strong>Why this is a provision to a third party in a foreign country:</strong> under its data processing terms, Supabase processes the data on the developer's instructions. Its staff may access it where their work requires it (for example operation, support and security). Its contract has no clause excluding such handling. Supabase's own system logs and support records may be processed outside Japan. The developer therefore treats this as <strong>provision of personal data to a third party in a foreign country</strong> (Article 28 of Japan's Act on the Protection of Personal Information).
+</li>
+<li><strong>When consent is asked:</strong>
+<ul>
+<li><strong>New installation:</strong> on the first screen, <strong>before</strong> a test account is created. Until you agree, no account is created and no request is sent to the test environment. If you do not agree, the test app cannot be used and nothing is sent.
+</li>
+<li><strong>Existing test account</strong> (an installation that used an earlier version): you are asked again. If you do not agree, the app sends only what is needed to delete the account, and only when you choose to delete it: renewing and checking the sign-in, signing out, and the deletion request itself. Nothing else is sent (no backup, synchronisation, AI reading or in-app privacy request). You can still write to the developer by e-mail (point 11).
+</li>
+</ul>
+</li>
+<li><strong>Information given for this consent:</strong>
+<ul>
+<li><strong>Country:</strong> the United States (where Supabase Inc. is based). The data is stored in Japan, and earlier data is also stored in the Republic of Korea (below). Supabase's sub-processors are based mainly in the United States, and some in Singapore and Hungary (below).
+</li>
+<li><strong>The United States</strong> has no comprehensive federal personal information law comparable to Japan's. Protection comes from sector-specific federal laws, the Federal Trade Commission's enforcement against unfair or deceptive practices, and state laws such as California's. Government authorities may in some cases require access to data held by US companies. The <strong>Republic of Korea</strong> has a comprehensive law (the Personal Information Protection Act) and an independent supervisory authority. <strong>Hungary</strong> is a member state of the European Union, which Japan's Personal Information Protection Commission (PPC) recognises as having a personal information protection system equivalent to Japan's. <strong>Singapore</strong> has a comprehensive law (the Personal Data Protection Act) and a supervisory authority (the Personal Data Protection Commission). The PPC publishes information on foreign systems: https://www.ppc.go.jp/personalinfo/legal/kaiseihogohou/#gaikoku.
+</li>
+<li><strong>Measures taken by Supabase:</strong> it processes the data only on the developer's instructions. It limits staff access to those with a business need and logs it. It is bound by confidentiality and security obligations. It remains responsible for its sub-processors, which it lists publicly. As of 12 October 2026 they are mainly based in the United States, with one in Singapore and one in Hungary; examples are Amazon Web Services (hosting) and Cloudflare (network and content delivery), and others for support, monitoring and communication. The list covers all of Supabase's services and states each company's country and purpose; it does not mean that every listed company receives the test data. References: Supabase Data Processing Addendum https://supabase.com/legal/dpa; Supabase sub-processor list https://supabase.com/legal/subprocessors.
+</li>
+</ul>
+</li>
+<li><strong>Earlier test data in Korea:</strong> test data created before the move to Tokyo is still held in the <strong>former test project in Seoul, Republic of Korea</strong> (also operated by Supabase). That project is <strong>paused</strong>: the app no longer connects to it and no new data goes there. It is kept for a limited rollback period and <strong>has not been deleted</strong>. The developer aims to delete it <strong>by 31 January 2027</strong>, once the move to Tokyo, data integrity, backup and restore, rollback and audit records no longer depend on it. Until it is actually deleted, this notice does not say it is; a new version will state when it has been deleted.
+</li>
+<li><strong>Developer exports (offline copies):</strong>
+<ul>
+<li>The developer keeps exports of the test database on the developer's computer. Exports containing account data are kept in encrypted disk images (the disk is also encrypted with FileVault).
+</li>
+<li>In addition, one copy of the earlier test data, restored from the Seoul project to check the move to Tokyo, is kept in a local database volume that is <strong>not</strong> separately encrypted; it is protected only by the computer's disk encryption (FileVault). It is deleted at the Seoul clean-up stage and in any case before it is 150 days old (by 3 May 2027).
+</li>
+<li>They are not stored in any cloud service and are used only to recover the test environment.
+</li>
+<li>Deleting your account in the app does <strong>not</strong> delete these offline copies. Each is destroyed <strong>before it is 150 days old</strong>, counted from when the snapshot was taken; copying or re-encrypting it does not restart this period.
+</li>
+<li>A copy is restored only in maintenance mode. Before the test environment reopens, every account deletion recorded since the copy was made is applied again from the deletion audit records (point 8). A copy older than 150 days is never restored.
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Consent in the test app.</strong>
+<ul>
+<li>The privacy link in the consent screens opens <strong>this notice</strong>. There are three separate consents:
+<ul>
+<li><strong>Provision to a third party abroad</strong> (point 4), asked first: recorded <strong>on your device only</strong> (version, content fingerprint, time). The test environment does not hold or check this record. Before it, the app sends nothing, except the requests needed to delete an existing test account described in point 4 ("When consent is asked").
+</li>
+<li><strong>AI reading</strong> and <strong>cloud backup</strong>, each asked separately: recorded on your device and in the test environment (version, content fingerprint, time).
+</li>
+</ul>
+</li>
+<li>Consents are valid <strong>only in the test environment</strong> and <strong>cannot be carried over</strong> to the public app. If this notice cannot be verified, the test app accepts no consent and keeps consent-dependent features off.
+</li>
+<li><strong>What the server enforces itself:</strong>
+<ul>
+<li>Account deletion and privacy requests are refused unless the developer has enabled them for this version.
+</li>
+<li>Cloud backup is refused without your consent to this version.
+</li>
+<li>AI reading is refused without your consent to this version, and while AI is paused.
+</li>
+</ul>
+</li>
+<li><strong>What is a setting rather than a server check:</strong> Sign in with Apple is switched on or off in the settings of the test environment. It is not checked against this notice by the server. The developer switches it on only while this version is active, and switches it off again if this version is withdrawn.
+</li>
+</ul>
+</li>
+<li><strong>Sign in with Apple (optional).</strong> You can link your test account to your Apple ID in <strong>Settings</strong>, so that it can be restored on another installation.
+<ul>
+<li><strong>What is stored:</strong>
+<ul>
+<li>The app asks Apple for <strong>no name and no e-mail address</strong>.
+</li>
+<li>The sign-in service (Supabase Auth) stores fields it takes from the sign-in token Apple issues, such as your <strong>Apple user identifier</strong> (specific to this app) and the issuer. The token itself, and Apple's one-time authorization code used for revocation, are not stored by the app or by the test environment's functions; they are used only to link, sign in, confirm a deletion and revoke.
+</li>
+<li>If Apple includes an <strong>e-mail address</strong> in the token (it may be a private relay address from Apple), it is stored with the Apple link, together with Apple's indications about it (such as whether it is verified).
+</li>
+<li>The sign-in service may also record this address as the e-mail address of the test account. It remains an attribute of the Apple link: it is <strong>not</strong> an e-mail sign-in.
+</li>
+<li>The developer does not use this e-mail address to contact you.
+</li>
+</ul>
+</li>
+<li><strong>Same account:</strong>
+<ul>
+<li>Linking keeps the <strong>same test account</strong>: your account ID and data do not change.
+</li>
+<li>If the Apple ID is already linked to a <strong>different</strong> test account, linking is refused. The app does <strong>not</strong> switch accounts and does <strong>not</strong> merge data.
+</li>
+<li>If the reply from the server ever belongs to another account, the app does not use it and pauses account features until the original account is restored. It does not create a new account or delete data on the device.
+</li>
+</ul>
+</li>
+<li><strong>Deletion and revocation:</strong>
+<ul>
+<li><strong>Linked to Apple:</strong> when you delete the account (point 8), the app asks you to confirm with Apple again. The test environment then asks Apple to <strong>revoke</strong> the app's access. If Apple does not confirm the revocation, the app tells you so. You can stop it yourself in iPhone <strong>Settings › [your name] › Sign in with Apple</strong>.
+</li>
+<li><strong>Not linked:</strong> deletion is confirmed in the app with the account signed in on this device. No Apple step is involved.
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Cloud backup.</strong> With cloud backup on, your test receipts and product decisions are copied to the test environment, each record for your account only.
+<ul>
+<li><strong>Restore:</strong> after you sign in with Apple to the <strong>same</strong> account on a new installation, the backup is restored <strong>only into an empty app</strong>. Records already on the device are never overwritten, and data of different accounts is never merged.
+</li>
+<li><strong>Stopping / deleting:</strong> deleting the account (point 8) deletes the backup. To delete only the backup and keep the account, send a privacy request (point 9).
+</li>
+</ul>
+</li>
+<li><strong>In-app account deletion</strong> (<strong>Settings › Delete account</strong>).
+<ul>
+<li><strong>Deleted on the server:</strong> the backup copies, product links and personal decisions, receipt-reading run records and usage records of the account, installation records, consent records, sign-in sessions, and the account itself (including the Apple link).
+</li>
+<li><strong>Deleted on this device, after the server has confirmed:</strong>
+<ul>
+<li>all records in the app's databases;
+</li>
+<li>all stored app settings and the stored sign-in;
+</li>
+<li>the device identifier and the setting kept in the <strong>iOS Keychain</strong> (unlike uninstalling, which leaves the Keychain entry);
+</li>
+<li>cached files.
+</li>
+<li>Copies in iCloud or computer backups made earlier are not changed by the app.
+</li>
+</ul>
+</li>
+<li><strong>Kept for a limited time:</strong>
+<ul>
+<li>the deletion request record (with a hashed account reference), for <strong>30 days</strong> after completion, so an interrupted deletion can be finished;
+</li>
+<li>the <strong>deletion audit record</strong> (request ID, times, hashed account reference), for <strong>180 days</strong>. It is also used to apply the deletion again if an earlier copy is ever restored (point 4).
+</li>
+</ul>
+</li>
+<li><strong>Not deleted by this function</strong> (own rules):
+<ul>
+<li>records keyed by a device rather than the account;
+</li>
+<li>cost totals without account or device identifiers;
+</li>
+<li>technical logs;
+</li>
+<li>privacy-request records, which are kept without a link to the account (point 9);
+</li>
+<li>the paused Seoul copy and the developer's offline copies (point 4).
+</li>
+</ul>
+</li>
+<li>The app reports the deletion as completed <strong>only after the server has confirmed it and the app has finished the deletion on this device</strong>. If the deletion on the device fails, it is retried and is not reported as completed. If the deletion is interrupted (network, app closed), it continues later on its own; the app stays closed for that account until it has finished.
+</li>
+</ul>
+</li>
+<li><strong>Privacy requests in the app</strong> (<strong>Settings › Privacy request</strong>). You can ask for deletion of the backup only, disclosure, correction or other handling of your test data.
+<ul>
+<li><strong>Whose account:</strong> the request is registered <strong>for the account signed in on this device</strong>. The server determines the account from your session and accepts no other account ID. The <strong>reference number is not proof of identity</strong>.
+</li>
+<li><strong>How it is handled:</strong> the app <strong>only registers</strong> the request; nothing is deleted or changed automatically. The developer handles it by hand and confirms the account before acting. Limits apply (one open request per type; a daily limit).
+</li>
+<li><strong>Retention:</strong> a request is kept until it has been closed (completed, rejected or withdrawn), and then for <strong>365 days</strong>. Requests that are still open are never removed because of their age. Closed requests are deleted by a clean-up job that runs daily in the test environment. The developer monitors it; if a run fails or is paused, the deletion happens at the next successful run, so a request can remain somewhat longer than 365 days.
+</li>
+<li><strong>If you delete the account:</strong> the request records are <strong>not</strong> deleted with it. Their link to the account is removed and the time of the account deletion is recorded. A request that was still open is closed as "<strong>closed — account deleted</strong>". A closed request keeps its result. These records are deleted 365 days after closing like any other request. <strong>Closing a request in this way does not mean it was carried out</strong>, and it does not mean that every copy of the data is gone (for example the paused Seoul copy, the developer's offline copies and logs; points 4 and 10). If you want an open request to be carried out (for example a disclosure), wait until it is completed before deleting the account. After deleting the account you can still make a privacy request about any remaining data by e-mail (point 11).
+</li>
+<li>You can also write to the address in point 11.
+</li>
+</ul>
+</li>
+<li><strong>Backups and logs of the test environment.</strong>
+<p>- <strong>Backups:</strong> the test environment uses Supabase's <strong>Free</strong> plan. It has no automatic database backups and no point-in-time recovery. Copies outside the test environment are described in point 4: the paused Seoul project and the developer's local copies.</p>
+<p>- <strong>Logs:</strong> Supabase keeps the API and database logs that the developer can see for 1 day. This does not mean every other log or record held by Supabase (for example its own system logs and support records) is deleted within 1 day.</p>
+<p>- <strong>Sign-in sessions</strong> (with IP address and user agent) remain until they expire or are ended, and are deleted with the account.</p>
+<p>- We do not promise that every technical trace disappears immediately.</p>
+<p>- <strong>Data on your device:</strong> uninstalling the app removes most of its data, but the device identifier in the iOS Keychain and copies in iCloud or computer backups can remain. In-app account deletion also removes the Keychain entry (point 8).</p>
+</li>
+<li><strong>Questions and feedback.</strong> Contact meruno.app@gmail.com. <strong>The in-app feedback function is not available</strong>; please send feedback by e-mail.
+</li>
+<li><strong>Scope and your rights.</strong> This notice applies <strong>on its own</strong> to the test app and the test environment and is <strong>not</strong> the Meruno Privacy Policy for the public app. Your rights under applicable law (for example disclosure, correction, suspension of use or deletion under Japan's Act on the Protection of Personal Information) are not limited by this notice.
+</li>
+</ol>
+</section>
+<section lang="ja">
+<h2>日本語</h2>
+<p><strong>提供者：</strong> Meruno の開発者（日本の個人開発者。連絡先：meruno.app@gmail.com）</p>
+<p><strong>対象：</strong> 社内テストアプリ <strong>「Meruno STG」</strong>（バンドル <code>com.receiptscannerapp.app.staging</code>、本バージョンを表示するステージング版）のみ。開発者が専用のテストアカウントで、iOS シミュレータおよびテストアプリ用に登録したテスト端末でのみ使用します。公開版の Meruno アプリおよび本番サービスには <strong>適用されず</strong>、Meruno プライバシーポリシーでも <strong>ありません</strong>。</p>
+<p><strong>本バージョン（v2）</strong> は、これを表示するビルドについて v1 に代わるものです。<strong>Sign in with Apple</strong>、<strong>クラウドバックアップ</strong>、<strong>アプリ内のアカウント削除</strong>、<strong>アプリ内のプライバシーに関する請求</strong> を追加し、テストデータの保存場所と取扱者を記載します。本バージョンについて改めて同意を求めます。テストアプリは <strong>18 歳以上</strong> の方のみ利用できます。</p>
+<ol>
+<li><strong>テスト環境。</strong> Meruno STG は、自らのサービスのために、Meruno が指定した <strong>テスト</strong> 用バックエンド（Meruno-Staging）のみを使用します。ビルドとアプリは、本番サービスを含む Meruno のそれ以外のバックエンドを拒否します。これは、アプリが他のサーバーに一切接続しないという意味ではありません。例えば Sign in with Apple では Apple のサーバーに接続し（第 6 項）、本お知らせなどのリンクはブラウザで開きます。
+</li>
+<li><strong>モック AI — Google Gemini は使用しません。</strong> レシート読み取りと商品分類には、合成した結果を返す <strong>モック AI サービス</strong> が応答します。テスト環境には Google Gemini の認証情報がなく、実際の AI 事業者を拒否するため、<strong>テスト写真や商品名が Google Gemini その他の実際の AI 事業者に送信されることはありません。</strong> AI 機能は通常 <strong>停止</strong> しており、開発者が承認したテスト時間帯にのみ有効になります。
+</li>
+<li><strong>処理されるもの。</strong> テスト環境は次のものを処理します。
+<ul>
+<li>読み取りのために送信されたテスト写真と商品情報（写真は読み取り後に保存されません。結果はハッシュをキーとしてキャッシュされる場合があります）
+</li>
+<li>匿名ログインで作成されたテストアカウント（固有のアカウント ID）。アプリにはメールアドレスや電話番号による登録がなく、それらの入力を求めることもありません。メールアドレスが開発者に届くのは次の場合に限られます：Sign in with Apple を連携した場合に Apple がトークンに含めることがあるアドレス（6）、および開発者にメールで連絡した場合のあなたのアドレス（11）。また、テスト環境には開発者自身の運用アカウントと、過去の開発者用テストアカウントのメールアドレスがありますが、これらはテスターのデータではありません。サーバーは、新しいメールアカウントの作成と、テストアカウントをメールアカウントに切り替えることを拒否します。Apple から提供されたメールアドレスは Apple との連携情報の属性としてのみ保存され（第 6 項）、メールによるログインでは <strong>なく</strong>、メールのコードやパスワードでのログインには使用できません
+</li>
+<li>アカウントのログインセッション（ログイン時に送信される <strong>IP アドレス</strong> と <strong>アプリ・端末の情報（ユーザーエージェント）</strong> を含む）
+</li>
+<li>連携した場合：<strong>Apple のユーザー識別子</strong> と、Apple のサインイン用トークンに含まれるその他のデータ（第 6 項）
+</li>
+<li>クラウドバックアップが有効な場合：テスト用レシートと商品に関する判断の写し（第 7 項）
+</li>
+<li>端末 ID のハッシュ、利用上限・費用の記録、レシート読み取りの実行と利用の記録
+</li>
+<li>AI による読み取りとクラウドバックアップへの同意の記録、および 18 歳以上の確認（バージョン、指紋、日時）。外国への提供への同意（第 4 項）は端末内にのみ記録されます（第 5 項）
+</li>
+<li>削除の依頼、削除の監査記録、プライバシーに関する請求（第 8 項・第 9 項）
+</li>
+<li>技術ログ
+</li>
+</ul>
+<p>ハッシュ化された識別子もアカウントや端末と結び付けられる場合があり、<strong>匿名化されたデータではありません</strong>。<strong>架空のテスト用レシートのみ</strong> を使用してください。</p>
+</li>
+<li><strong>データの取扱者と保存場所。</strong>
+<ul>
+<li><strong>Supabase Inc.</strong>（米国）が、開発者のためにテスト環境を Amazon Web Services 上で運営しています。テスト用データベースは <strong>日本（東京リージョン）</strong> に保存され、アプリはサーバーの処理（レシート読み取りなど）を東京リージョンで実行するよう指定しています。東京リージョンが利用できない場合、処理は他のリージョンに移らず停止します。テスト環境への通信は Cloudflare のネットワークを経由し、日本国外の拠点を通る場合があります。これは、すべての処理が日本国内のみで行われることを意味するものではありません。Supabase とその再委託先が他の国からデータにアクセスし、または処理する場合があります（下記参照）。事業者の所在国が、テストデータの保存場所や処理場所と一致するとは限りません。
+</li>
+<li><strong>外国にある第三者への提供に当たる理由：</strong> Supabase はデータ処理に関する契約条件に基づき、開発者の指示に従ってデータを処理します。その従業員は業務上必要な場合（運用、サポート、セキュリティなど）にデータにアクセスすることがあります。契約にはこうした取扱いを行わない旨の定めがありません。また、Supabase 自身のシステムログやサポート記録は日本国外で処理されることがあります。このため開発者は、これを個人情報の保護に関する法律第 28 条の <strong>外国にある第三者への個人データの提供</strong> として扱います。
+</li>
+<li><strong>同意を求める時点：</strong>
+<ul>
+<li><strong>新しいインストール：</strong> テストアカウントが作成される <strong>前に</strong>、最初の画面で同意を求めます。同意するまでアカウントは作成されず、テスト環境への要求も送信されません。同意しない場合、テストアプリは利用できず、何も送信されません。
+</li>
+<li><strong>既存のテストアカウント</strong>（以前のバージョンを使用したインストール）：改めて同意を求めます。同意しない場合、アプリは、あなたがアカウントの削除を選んだときに限り、削除に必要なものだけを送信します（ログインの更新と確認、ログアウト、削除の依頼そのもの）。それ以外（バックアップ、同期、AI による読み取り、アプリ内のプライバシーに関する請求）は送信しません。開発者へのメールでの連絡は引き続き可能です（第 11 項）。
+</li>
+</ul>
+</li>
+<li><strong>同意のための情報：</strong>
+<ul>
+<li><strong>国名：</strong> アメリカ合衆国（Supabase Inc. の所在国）。データの保存場所は日本で、以前のデータは大韓民国にもあります（下記）。Supabase の再委託先は主に米国にあり、一部はシンガポールとハンガリーにあります（下記）。
+</li>
+<li><strong>アメリカ合衆国</strong> には、日本の法律に相当する包括的な連邦の個人情報保護法はありません。分野ごとの連邦法、不公正・欺瞞的な行為に対する連邦取引委員会の執行、カリフォルニア州などの州法によって保護されています。米国企業が保有するデータに政府機関がアクセスを求める場合があります。<strong>大韓民国</strong> には包括的な法律（個人情報保護法）と独立した監督機関があります。<strong>ハンガリー</strong> は欧州連合の加盟国であり、個人情報保護委員会は欧州連合を日本と同等の水準の個人情報保護制度を有する国として認めています。<strong>シンガポール</strong> には包括的な法律（個人データ保護法）と監督機関（個人データ保護委員会）があります。外国の制度については個人情報保護委員会が情報を公表しています：https://www.ppc.go.jp/personalinfo/legal/kaiseihogohou/#gaikoku。
+</li>
+<li><strong>Supabase が講じている措置：</strong> 開発者の指示に従ってのみデータを処理します。従業員のアクセスを業務上必要な者に限定し、記録します。守秘義務と安全管理の義務を負います。再委託先についても責任を負い、その一覧を公表しています。2026 年 10 月 12 日時点の再委託先は主に米国にあり、一部はシンガポールとハンガリーにあります。例として Amazon Web Services（ホスティング）、Cloudflare（ネットワークとコンテンツ配信）のほか、サポート、監視、連絡のための事業者があります。この一覧は Supabase の全サービスを対象とし、各事業者の所在国と目的を示すもので、掲載されたすべての事業者がテストデータを受け取ることを意味するものではありません。参考：Supabase データ処理補遺 https://supabase.com/legal/dpa、Supabase 再委託先一覧 https://supabase.com/legal/subprocessors。
+</li>
+</ul>
+</li>
+<li><strong>韓国にある以前のテストデータ：</strong> 東京への移行前に作成されたテストデータは、現在も <strong>大韓民国ソウルの旧テストプロジェクト</strong>（同じく Supabase が運営）に保存されています。このプロジェクトは <strong>一時停止</strong> 中で、アプリは接続せず、新しいデータも送られません。切り戻しのため一定期間保管しており、<strong>まだ削除されていません</strong>。東京への移行、データの完全性、バックアップと復元、切り戻しおよび監査記録がこのプロジェクトに依存しなくなった時点で、<strong>2027 年 1 月 31 日まで</strong> に削除することを目標としています。実際に削除するまでは削除済みとは記載せず、削除した時点で新しいバージョンで明記します。
+</li>
+<li><strong>開発者によるエクスポート（オフラインの写し）：</strong>
+<ul>
+<li>開発者はテストデータベースのエクスポートを開発者のコンピュータ上に保管しています。アカウントのデータを含むエクスポートは、暗号化されたディスクイメージに保管しています（ディスク自体も FileVault で暗号化）。
+</li>
+<li>このほか、東京への移行を確認するためにソウルのプロジェクトから復元した以前のテストデータの写しが 1 つ、個別には暗号化されて <strong>いない</strong> ローカルのデータベースボリュームにあり、コンピュータのディスク暗号化（FileVault）のみで保護されています。ソウルの整理の段階で削除し、いずれの場合も作成から 150 日を経過する前（2027 年 5 月 3 日まで）に削除します。
+</li>
+<li>クラウドサービスには置かれず、テスト環境の復旧にのみ使用します。
+</li>
+<li>アプリでアカウントを削除しても、これらのオフラインの写しは削除 <strong>されません</strong>。それぞれ、スナップショットの取得時点から起算して <strong>150 日を経過する前に</strong> 破棄します。複製や再暗号化によって期間が再開されることはありません。
+</li>
+<li>写しはメンテナンスモードでのみ復元します。テスト環境を再開する前に、写しの作成後に記録されたすべてのアカウント削除を削除の監査記録（第 8 項）から再度適用します。作成から 150 日を経過した写しは復元しません。
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>テストアプリでの同意。</strong>
+<ul>
+<li>同意画面のプライバシーのリンクは <strong>本お知らせ</strong> を開きます。同意は次の 3 つに分かれています。
+<ul>
+<li><strong>外国にある第三者への提供</strong>（第 4 項）：最初に求めます。<strong>端末内にのみ</strong> 記録されます（バージョン、内容の指紋、日時）。テスト環境はこの記録を保有・確認しません。この同意の前にアプリが送信するのは、第 4 項（「同意を求める時点」）に記載した、既存のテストアカウントの削除に必要な要求のみです。
+</li>
+<li><strong>AI による読み取り</strong> と <strong>クラウドバックアップ</strong>：それぞれ個別に求めます。端末内とテスト環境に記録されます（バージョン、内容の指紋、日時）。
+</li>
+</ul>
+</li>
+<li>同意は <strong>テスト環境でのみ有効</strong> で、公開版アプリに <strong>引き継がれることはありません</strong>。本お知らせを確認できない場合、テストアプリは同意を受け付けず、同意を必要とする機能は無効のままです。
+</li>
+<li><strong>サーバー自体が確認するもの：</strong>
+<ul>
+<li>アカウント削除とプライバシーに関する請求は、開発者が本バージョンについて有効にしていない限り拒否されます。
+</li>
+<li>クラウドバックアップは、本バージョンへの同意がなければ拒否されます。
+</li>
+<li>AI による読み取りは、本バージョンへの同意がない場合と、AI が停止している間は拒否されます。
+</li>
+</ul>
+</li>
+<li><strong>サーバーの確認ではなく設定によるもの：</strong> Sign in with Apple は、テスト環境の設定で有効・無効を切り替えます。サーバーが本お知らせと照合することはありません。開発者は本バージョンが有効な間だけこれを有効にし、本バージョンを取り下げる場合は再び無効にします。
+</li>
+</ul>
+</li>
+<li><strong>Sign in with Apple（任意）。</strong> <strong>設定</strong> でテストアカウントを Apple ID に連携すると、別のインストールで復元できます。
+<ul>
+<li><strong>保存されるもの：</strong>
+<ul>
+<li>アプリは Apple に <strong>氏名もメールアドレスも求めません</strong>。
+</li>
+<li>ログインサービス（Supabase Auth）は、Apple が発行するサインイン用トークンから取り出した項目（<strong>Apple のユーザー識別子</strong>（このアプリ専用）、発行者など）を保存します。トークンそのものと、取り消しに使う Apple の一回限りの認可コードは、アプリにもテスト環境の処理にも保存されず、連携、サインイン、削除の確認および取り消しのためにのみ使用されます。
+</li>
+<li>Apple がトークンに <strong>メールアドレス</strong>（Apple のプライベートリレーアドレスの場合があります）を含めた場合は、それに関する Apple の表示（確認済みかどうかなど）とともに、Apple との連携情報に保存されます。
+</li>
+<li>ログインサービスが、このアドレスをテストアカウントのメールアドレスとしても記録する場合があります。これは Apple との連携情報の属性であり、メールによるログインでは <strong>ありません</strong>。
+</li>
+<li>開発者がこのメールアドレスを連絡に使うことはありません。
+</li>
+</ul>
+</li>
+<li><strong>同じアカウント：</strong>
+<ul>
+<li>連携しても <strong>同じテストアカウント</strong> のままで、アカウント ID とデータは変わりません。
+</li>
+<li>その Apple ID が <strong>別の</strong> テストアカウントに連携済みの場合は連携を拒否します。アカウントを <strong>切り替えず</strong>、データを <strong>統合しません</strong>。
+</li>
+<li>サーバーからの応答が別のアカウントのものであった場合も、アプリはそれを使用せず、元のアカウントが復元されるまでアカウント関連の機能を停止します。新しいアカウントの作成や端末内のデータの削除は行いません。
+</li>
+</ul>
+</li>
+<li><strong>削除と取り消し：</strong>
+<ul>
+<li><strong>Apple と連携している場合：</strong> アカウントを削除するとき（第 8 項）は Apple での再確認を求めます。その後、テスト環境が Apple にアプリのアクセスの <strong>取り消し</strong> を依頼します。Apple が取り消しを確認しなかった場合はアプリでお知らせします。iPhone の <strong>設定 ›［ユーザ名］› Appleでサインイン</strong> からご自身で停止することもできます。
+</li>
+<li><strong>連携していない場合：</strong> 削除は、この端末でサインインしているアカウントでアプリ内で確認します。Apple での手続きはありません。
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>クラウドバックアップ。</strong> 有効にすると、テスト用レシートと商品に関する判断が、あなたのアカウント専用の記録としてテスト環境に写されます。
+<ul>
+<li><strong>復元：</strong> 新しいインストールで <strong>同じ</strong> アカウントに Apple でサインインした後、<strong>空のアプリにのみ</strong> 復元します。端末上の既存の記録を上書きすることはなく、別のアカウントのデータを統合することもありません。
+</li>
+<li><strong>停止・削除：</strong> アカウントを削除すると（第 8 項）バックアップも削除されます。アカウントを残してバックアップのみ削除する場合は、プライバシーに関する請求（第 9 項）を送ってください。
+</li>
+</ul>
+</li>
+<li><strong>アプリ内のアカウント削除</strong>（<strong>設定 › アカウントを削除</strong>）。
+<ul>
+<li><strong>サーバーで削除されるもの：</strong> バックアップの写し、商品のリンクと個人の判断、アカウントのレシート読み取りの実行と利用の記録、インストールの記録、同意の記録、ログインセッション、アカウント自体（Apple との連携を含む）。
+</li>
+<li><strong>サーバーの確認後にこの端末で削除されるもの：</strong>
+<ul>
+<li>アプリのデータベース内のすべての記録
+</li>
+<li>保存されたアプリの設定とログイン情報
+</li>
+<li><strong>iOS キーチェーン</strong> 内の端末識別子と設定値（アンインストールではキーチェーンの項目が残りますが、削除では消去されます）
+</li>
+<li>キャッシュファイル
+</li>
+<li>以前に作成された iCloud やコンピュータのバックアップ内の写しは、アプリからは変更されません。
+</li>
+</ul>
+</li>
+<li><strong>一定期間保存されるもの：</strong>
+<ul>
+<li>削除の依頼記録（ハッシュ化したアカウント参照を含む）：中断した削除を完了できるよう、完了後 <strong>30 日間</strong>
+</li>
+<li><strong>削除の監査記録</strong>（依頼 ID、日時、ハッシュ化したアカウント参照）：<strong>180 日間</strong>。以前の写しを復元する場合に、削除を再度適用するためにも使います（第 4 項）。
+</li>
+</ul>
+</li>
+<li><strong>この機能では削除されないもの</strong>（それぞれのルールに従います）：
+<ul>
+<li>アカウントではなく端末をキーとする記録
+</li>
+<li>アカウントや端末の識別子を含まない費用の集計
+</li>
+<li>技術ログ
+</li>
+<li>アカウントとの紐付けを外して保存されるプライバシーに関する請求の記録（第 9 項）
+</li>
+<li>一時停止中のソウルの写しと開発者のオフラインの写し（第 4 項）
+</li>
+</ul>
+</li>
+<li>アプリが削除の完了を表示するのは、<strong>サーバーが完了を確認し、かつこの端末での削除が終わった後のみ</strong> です。端末での削除に失敗した場合は再試行され、完了とは表示されません。通信やアプリの終了で中断した場合は後で自動的に続行し、完了するまでそのアカウントでは利用できません。
+</li>
+</ul>
+</li>
+<li><strong>アプリ内のプライバシーに関する請求</strong>（<strong>設定 › プライバシーに関する請求</strong>）。バックアップのみの削除、開示、訂正その他の対応を請求できます。
+<ul>
+<li><strong>対象のアカウント：</strong> 請求は <strong>この端末でサインインしているアカウント</strong> について登録されます。サーバーはセッションからアカウントを判断し、他のアカウント ID は受け付けません。<strong>受付番号は本人確認の証明になりません</strong>。
+</li>
+<li><strong>対応の方法：</strong> アプリは請求を <strong>登録するのみ</strong> で、自動的に削除や変更は行いません。開発者が手作業で対応し、対応前にアカウントを確認します。制限があります（種類ごとに未完了の請求は 1 件、1 日あたりの上限）。
+</li>
+<li><strong>保存期間：</strong> 請求は終了（完了、却下または取り下げ）するまで保存し、その後 <strong>365 日間</strong> 保存します。未完了の請求が期間の経過によって削除されることはありません。終了した請求は、テスト環境で毎日実行される消去処理で削除されます。開発者はその実行を監視しており、実行が失敗または停止した場合は次に正常に実行された時点で削除されるため、365 日を超えて残る場合があります。
+</li>
+<li><strong>アカウントを削除した場合：</strong> 請求の記録は一緒に削除 <strong>されません</strong>。アカウントとの紐付けが外され、アカウントが削除された日時が記録されます。未完了だった請求は「<strong>終了 — アカウント削除</strong>」として終了します。終了済みの請求はその結果を保持します。これらの記録も、他の請求と同様に終了から 365 日後に削除されます。<strong>このように終了することは、請求が履行されたことを意味しません</strong>。また、データのすべての写しが消えたことも意味しません（一時停止中のソウルの写し、開発者のオフラインの写し、ログなど。第 4 項・第 10 項）。未完了の請求（開示など）の対応を受けたい場合は、完了してからアカウントを削除してください。アカウントの削除後も、残っているデータについてメールでプライバシーに関する請求を行うことができます（第 11 項）。
+</li>
+<li>第 11 項のアドレスへのご連絡も可能です。
+</li>
+</ul>
+</li>
+<li><strong>テスト環境のバックアップとログ。</strong>
+<p>- <strong>バックアップ：</strong> テスト環境は Supabase の <strong>Free</strong> プランを利用しており、データベースの自動バックアップおよびポイントインタイムリカバリはありません。テスト環境の外にある写しは第 4 項に記載のとおりです（一時停止中のソウルのプロジェクトと開発者のローカルの写し）。</p>
+<p>- <strong>ログ：</strong> 開発者が確認できる API ログとデータベースログを Supabase が保存する期間は 1 日です。ただし、Supabase が保有するその他のログや記録（Supabase 自身のシステムログやサポート記録など）が 1 日以内に削除されることを意味するものではありません。</p>
+<p>- <strong>ログインセッション</strong>（IP アドレスとユーザーエージェントを含む）は、期限切れまたは終了するまで残り、アカウントとともに削除されます。</p>
+<p>- すべての技術的痕跡が直ちに消えることはお約束できません。</p>
+<p>- <strong>端末内のデータ：</strong> アンインストールでほとんどのデータは削除されますが、iOS キーチェーン内の端末識別子や、iCloud・コンピュータのバックアップ内の写しが残ることがあります。アプリ内のアカウント削除ではキーチェーンの項目も消去されます（第 8 項）。</p>
+</li>
+<li><strong>お問い合わせ・ご意見。</strong> meruno.app@gmail.com までご連絡ください。<strong>アプリ内のフィードバック機能は利用できません。</strong> ご意見はメールでお送りください。
+</li>
+<li><strong>適用範囲と権利。</strong> 本お知らせはテストアプリとテスト環境に <strong>単独で</strong> 適用され、公開版アプリの Meruno プライバシーポリシーでは <strong>ありません</strong>。個人情報の保護に関する法律その他の適用法令に基づく権利（開示、訂正、利用停止、消去などの請求）は、本お知らせによって制限されません。
+</li>
+</ol>
+</section>
+<section lang="zh-Hans">
+<h2>中文</h2>
+<p><strong>提供者：</strong> Meruno 开发者（日本的个人开发者；联系方式：meruno.app@gmail.com）</p>
+<p><strong>适用范围：</strong> 仅适用于内部测试应用 <strong>"Meruno STG"</strong>（bundle <code>com.receiptscannerapp.app.staging</code>，显示本版本的 staging 构建）。仅由开发者使用专用测试账户，在 iOS 模拟器及为测试应用登记的测试设备上使用。本说明 <strong>不适用于</strong> 公开版 Meruno 应用和正式服务，也 <strong>不是</strong> Meruno 隐私政策。</p>
+<p><strong>本版本（v2）</strong> 对显示它的构建取代 v1。新增 <strong>通过 Apple 登录</strong>、<strong>云备份</strong>、<strong>应用内账户删除</strong> 和 <strong>应用内隐私请求</strong>，并说明测试数据的存储地点及处理者。本版本将重新征求同意。仅限 <strong>年满 18 岁</strong> 者使用测试应用。</p>
+<ol>
+<li><strong>测试环境。</strong> Meruno STG 为提供自身服务，只使用 Meruno 指定的 <strong>测试</strong> 后端（Meruno-Staging）。构建与应用会拒绝包括正式服务在内的 Meruno 其他任何后端。这并不表示应用从不连接其他服务器：例如通过 Apple 登录时会连接 Apple 的服务器（第 6 项），本说明等链接会在浏览器中打开。
+</li>
+<li><strong>Mock AI——不使用 Google Gemini。</strong> 小票读取和商品分类由返回合成结果的 <strong>Mock AI 服务</strong> 应答。测试环境没有 Google Gemini 凭据，并拒绝真实的 AI 服务商，因此 <strong>测试照片和商品名称不会发送给 Google Gemini 或任何真实的 AI 服务商。</strong> AI 功能通常处于 <strong>暂停</strong> 状态，仅在开发者批准的测试时段开启。
+</li>
+<li><strong>会处理的内容。</strong> 测试环境会处理：
+<ul>
+<li>为读取而发送的测试照片和商品信息（照片读取后不保存；结果可能以哈希为键缓存）；
+</li>
+<li>通过匿名登录创建的测试账户（唯一账户 ID）。应用没有电子邮件或电话号码注册，也不会要求您提供电子邮件地址或电话号码。电子邮件地址仅在以下情况下会到达开发者：如您关联 Sign in with Apple，Apple 可能在令牌中包含的地址（第 6 点）；以及您通过电子邮件联系开发者时的地址（第 11 点）。测试环境中还保存有开发者本人的运营账户和部分早期开发者测试账户的电子邮件地址，这些不属于测试者数据。服务器拒绝新建电子邮件账户，也拒绝将测试账户转换为电子邮件账户。Apple 提供的电子邮件地址只作为 Apple 关联信息的属性保存（第 6 项），<strong>不是</strong> 电子邮件登录身份，不能用于以邮件验证码或密码登录；
+</li>
+<li>账户的登录会话，包括登录时发送的 <strong>IP 地址</strong> 和 <strong>应用／设备信息（User-Agent）</strong>；
+</li>
+<li>如您关联：您的 <strong>Apple 用户标识符</strong> 以及 Apple 登录令牌中包含的其他数据（第 6 项）；
+</li>
+<li>如开启云备份：测试小票及商品判断的副本（第 7 项）；
+</li>
+<li>设备 ID 的哈希；额度与成本记录；小票读取的运行与用量记录；
+</li>
+<li>AI 读取和云备份的同意记录以及 18 岁以上确认（版本、指纹、时间）；对向外国提供的同意（第 4 项）只记录在您的设备上（第 5 项）；
+</li>
+<li>删除请求、删除审计记录及隐私请求（第 8、9 项）；
+</li>
+<li>技术日志。
+</li>
+</ul>
+<p>经过哈希处理的标识符仍可能与账户或设备相关联，<strong>并不是匿名化数据</strong>。<strong>请只使用虚构的测试用小票。</strong></p>
+</li>
+<li><strong>数据的处理者与存储地点。</strong>
+<ul>
+<li><strong>Supabase Inc.</strong>（美国）为开发者在 Amazon Web Services 上运营测试环境。测试数据库存储在 <strong>日本（东京区域）</strong>，应用将服务器端处理（例如小票读取）指定在东京区域执行；东京区域不可用时，处理会停止，而不会转移到其他区域。发往测试环境的请求经由 Cloudflare 的网络，可能经过日本境外的节点。这并不表示所有处理都只在日本境内进行：Supabase 及其分包处理者可能从其他国家访问或处理数据（见下文）。企业的所在国不一定是测试数据的存储或处理地点。
+</li>
+<li><strong>为何属于向外国第三方提供：</strong> 根据其数据处理条款，Supabase 按开发者的指示处理数据。其员工在工作需要时（例如运维、支持和安全）可能访问数据。合同中没有排除此类处理的条款。Supabase 自身的系统日志和支持记录可能在日本境外处理。因此，开发者将此视为日本《个人信息保护法》第 28 条规定的 <strong>向外国第三方提供个人数据</strong>。
+</li>
+<li><strong>何时征求同意：</strong>
+<ul>
+<li><strong>新安装：</strong> 在第一个画面、创建测试账户 <strong>之前</strong> 征求同意。同意之前不会创建账户，也不会向测试环境发送任何请求。不同意时，测试应用无法使用，也不会发送任何数据。
+</li>
+<li><strong>已有测试账户</strong>（使用过早期版本的安装）：会再次征求同意。不同意时，应用只在您选择删除账户时，发送删除账户所必需的请求：更新和确认登录、登出以及删除请求本身。不会发送其他任何内容（备份、同步、AI 读取或应用内隐私请求）。您仍可通过电子邮件联系开发者（第 11 项）。
+</li>
+</ul>
+</li>
+<li><strong>为此同意提供的信息：</strong>
+<ul>
+<li><strong>国家：</strong> 美国（Supabase Inc. 所在国）。数据存储在日本，早期数据还存储在大韩民国（见下）。Supabase 的分包处理者主要位于美国，部分位于新加坡和匈牙利（见下）。
+</li>
+<li><strong>美国</strong> 没有与日本相当的综合性联邦个人信息保护法律，保护来自各领域的联邦法律、联邦贸易委员会针对不公平或欺骗性行为的执法，以及加利福尼亚州等州的法律。政府机关在某些情况下可能要求访问美国企业持有的数据。<strong>大韩民国</strong> 有综合性的法律（《个人信息保护法》）和独立的监管机构。<strong>匈牙利</strong> 是欧盟成员国，日本个人信息保护委员会认定欧盟具有与日本同等水平的个人信息保护制度。<strong>新加坡</strong> 有综合性的法律（《个人数据保护法》）和监管机构（个人数据保护委员会）。日本个人信息保护委员会公布了外国制度的相关信息：https://www.ppc.go.jp/personalinfo/legal/kaiseihogohou/#gaikoku。
+</li>
+<li><strong>Supabase 采取的措施：</strong> 仅按开发者的指示处理数据；将员工访问限制在有业务需要的人员并留有记录；负有保密和安全义务；并对其分包处理者承担责任，且公开其名单。截至 2026 年 10 月 12 日，分包处理者主要位于美国，部分位于新加坡和匈牙利；例如 Amazon Web Services（托管）、Cloudflare（网络与内容分发），以及用于支持、监控和沟通的其他服务商。该名单涵盖 Supabase 的全部服务，列明各企业的所在国和用途，并不表示名单上的每家企业都会接收测试数据。参考：Supabase 数据处理附录 https://supabase.com/legal/dpa；Supabase 分包处理者名单 https://supabase.com/legal/subprocessors。
+</li>
+</ul>
+</li>
+<li><strong>位于韩国的早期测试数据：</strong> 迁移到东京之前产生的测试数据仍保存在 <strong>大韩民国首尔的旧测试项目</strong>（同样由 Supabase 运营）中。该项目已 <strong>暂停</strong>：应用不再连接它，也不会有新数据写入。为便于回退而保留一段时间，<strong>目前尚未删除</strong>。在东京迁移、数据完整性、备份与恢复、回退及审计记录不再依赖该项目之后，开发者的目标是在 <strong>2027 年 1 月 31 日前</strong> 将其删除。实际删除之前，本说明不会称其已删除；删除后将以新版本说明。
+</li>
+<li><strong>开发者导出（离线副本）：</strong>
+<ul>
+<li>开发者在自己的电脑上保存着测试数据库的导出。含账户数据的导出保存在加密磁盘映像中（磁盘本身也通过 FileVault 加密）。
+</li>
+<li>此外，为核对东京迁移而从首尔项目恢复的一份早期测试数据副本，保存在一个 <strong>未</strong> 单独加密的本地数据库卷中，仅受电脑磁盘加密（FileVault）保护。它将在首尔清理阶段删除，且无论如何会在满 150 天之前（2027 年 5 月 3 日前）删除。
+</li>
+<li>它们不放在任何云服务上，仅用于恢复测试环境。
+</li>
+<li>在应用内删除账户 <strong>不会</strong> 删除这些离线副本。每份副本都会在自快照时点起算 <strong>满 150 天之前</strong> 销毁；复制或重新加密不会重新起算该期限。
+</li>
+<li>副本只在维护模式下恢复。重新开放测试环境之前，会根据删除审计记录（第 8 项）重新执行副本创建之后记录的所有账户删除。超过 150 天的副本不会被恢复。
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>测试应用中的同意。</strong>
+<ul>
+<li>同意画面中的隐私链接打开 <strong>本说明</strong>。同意分为三项：
+<ul>
+<li><strong>向外国第三方提供</strong>（第 4 项），最先征求：<strong>只记录在您的设备上</strong>（版本、内容指纹、时间）。测试环境不持有也不核验该记录。在此同意之前，除第 4 项（"何时征求同意"）所述、删除已有测试账户所必需的请求外，应用不会发送任何内容。
+</li>
+<li><strong>AI 读取</strong> 和 <strong>云备份</strong>，分别单独征求：记录在您的设备和测试环境中（版本、内容指纹、时间）。
+</li>
+</ul>
+</li>
+<li>同意 <strong>仅在测试环境中有效</strong>，<strong>不能迁移</strong> 到公开版应用。如本说明无法验证，测试应用不接受同意，依赖同意的功能保持关闭。
+</li>
+<li><strong>由服务器自身强制执行的：</strong>
+<ul>
+<li>除非开发者已为本版本启用，账户删除和隐私请求会被拒绝。
+</li>
+<li>未同意本版本时，云备份会被拒绝。
+</li>
+<li>未同意本版本时以及 AI 暂停期间，AI 读取会被拒绝。
+</li>
+</ul>
+</li>
+<li><strong>属于设置而非服务器核验的：</strong> 通过 Apple 登录由测试环境的设置开启或关闭，服务器不会将其与本说明进行核对。开发者只在本版本有效期间开启它；如本版本被撤回，会再次关闭。
+</li>
+</ul>
+</li>
+<li><strong>通过 Apple 登录（可选）。</strong> 您可以在 <strong>设置</strong> 中将测试账户关联到 Apple ID，以便在其他安装上恢复。
+<ul>
+<li><strong>保存的内容：</strong>
+<ul>
+<li>应用 <strong>不向 Apple 请求姓名或电子邮件地址</strong>。
+</li>
+<li>登录服务（Supabase Auth）保存从 Apple 签发的登录令牌中提取的字段，例如您的 <strong>Apple 用户标识符</strong>（本应用专用）和签发者。令牌本身以及用于撤销的 Apple 一次性授权码，不会由应用或测试环境的函数保存，仅用于关联、登录、确认删除和撤销。
+</li>
+<li>如 Apple 在令牌中包含 <strong>电子邮件地址</strong>（可能是 Apple 的私密中转地址），它会连同 Apple 对其的标示（例如是否已验证）一起，与 Apple 关联信息一同保存。
+</li>
+<li>登录服务也可能将该地址记录为测试账户的电子邮件地址。它仍是 Apple 关联信息的属性，<strong>不是</strong> 电子邮件登录身份。
+</li>
+<li>开发者不会使用该电子邮件地址与您联系。
+</li>
+</ul>
+</li>
+<li><strong>同一个账户：</strong>
+<ul>
+<li>关联后仍是 <strong>同一个测试账户</strong>，账户 ID 和数据不变。
+</li>
+<li>如该 Apple ID 已关联到 <strong>另一个</strong> 测试账户，关联会被拒绝；应用 <strong>不会切换账户</strong>，也 <strong>不会合并数据</strong>。
+</li>
+<li>如服务器的应答属于另一个账户，应用不会使用它，并在原账户恢复之前暂停与账户相关的功能；不会创建新账户，也不会删除设备上的数据。
+</li>
+</ul>
+</li>
+<li><strong>删除与撤销：</strong>
+<ul>
+<li><strong>已关联 Apple：</strong> 删除账户时（第 8 项），应用会要求您再次通过 Apple 确认，随后测试环境会请求 Apple <strong>撤销</strong> 本应用的访问权限。如 Apple 未确认撤销，应用会告知您；您也可以在 iPhone 的 <strong>设置 ›［你的姓名］› 通过 Apple 登录</strong> 中自行停止。
+</li>
+<li><strong>未关联 Apple：</strong> 删除通过本设备当前登录的账户在应用内确认，不涉及 Apple。
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>云备份。</strong> 开启后，您的测试小票和商品判断会以仅属于您账户的记录复制到测试环境。
+<ul>
+<li><strong>恢复：</strong> 在新安装上通过 Apple 登录 <strong>同一</strong> 账户后，备份 <strong>只会恢复到空白的应用</strong> 中。设备上已有的记录绝不会被覆盖，不同账户的数据也不会合并。
+</li>
+<li><strong>停止／删除：</strong> 删除账户（第 8 项）会同时删除备份。如只想删除备份而保留账户，请提交隐私请求（第 9 项）。
+</li>
+</ul>
+</li>
+<li><strong>应用内账户删除</strong>（<strong>设置 › 删除账户</strong>）。
+<ul>
+<li><strong>服务器上会删除：</strong> 备份副本、商品关联和个人判断、该账户的小票读取运行与用量记录、安装记录、同意记录、登录会话、账户本身（包括与 Apple 的关联）。
+</li>
+<li><strong>服务器确认后，本设备上会删除：</strong>
+<ul>
+<li>应用数据库中的全部记录；
+</li>
+<li>已保存的应用设置和登录信息；
+</li>
+<li><strong>iOS 钥匙串</strong> 中的设备标识符和设置值（卸载应用不会删除钥匙串条目，而账户删除会删除）；
+</li>
+<li>缓存文件。
+</li>
+<li>此前在 iCloud 或电脑备份中的副本，应用无法更改。
+</li>
+</ul>
+</li>
+<li><strong>限期保留：</strong>
+<ul>
+<li>删除请求记录（含哈希后的账户引用）：为完成被中断的删除，在完成后保留 <strong>30 天</strong>；
+</li>
+<li><strong>删除审计记录</strong>（请求 ID、时间、哈希后的账户引用）：保留 <strong>180 天</strong>，也用于在恢复早期副本时重新执行删除（第 4 项）。
+</li>
+</ul>
+</li>
+<li><strong>此功能不会删除</strong>（按各自规则处理）：
+<ul>
+<li>以设备而非账户为键的记录；
+</li>
+<li>不含账户或设备标识的成本汇总；
+</li>
+<li>技术日志；
+</li>
+<li>解除与账户关联后保留的隐私请求记录（第 9 项）；
+</li>
+<li>已暂停的首尔副本和开发者的离线副本（第 4 项）。
+</li>
+</ul>
+</li>
+<li>应用 <strong>只在服务器确认、且本设备上的删除完成之后</strong> 才显示删除完成。如本设备上的删除失败，会重试，且不会显示为完成。如因网络或关闭应用而中断，会在之后自动继续；完成之前，该账户无法使用。
+</li>
+</ul>
+</li>
+<li><strong>应用内隐私请求</strong>（<strong>设置 › 隐私请求</strong>）。您可以请求仅删除备份、披露、更正或其他处理。
+<ul>
+<li><strong>针对哪个账户：</strong> 请求登记在 <strong>本设备当前登录的账户</strong> 名下；服务器根据会话确定账户，不接受其他账户 ID。<strong>受理编号不能作为身份证明</strong>。
+</li>
+<li><strong>如何处理：</strong> 应用 <strong>只登记</strong> 请求，不会自动删除或更改任何内容。由开发者手动处理，并在处理前确认账户。设有限制（同一类型只能有一件未完成请求；每日上限）。
+</li>
+<li><strong>保留期限：</strong> 请求在结束（完成、驳回或撤回）之前一直保留，结束后再保留 <strong>365 天</strong>；尚未处理的请求不会因时间经过而被删除。已结束的请求由测试环境中每日运行的清理任务删除。开发者会监控该任务；如某次运行失败或暂停，将在下一次成功运行时删除，因此请求可能保留略长于 365 天。
+</li>
+<li><strong>如您删除账户：</strong> 请求记录 <strong>不会</strong> 随之删除，而是解除与账户的关联，并记录账户被删除的时间。尚未处理的请求会以"<strong>已结束——账户已删除</strong>"结束；已结束的请求保留其结果。这些记录与其他请求一样，在结束 365 天后删除。<strong>以这种方式结束并不表示请求已被履行</strong>，也不表示数据的所有副本都已消失（例如已暂停的首尔副本、开发者的离线副本和日志；第 4、10 项）。如希望未完成的请求（例如披露）得到处理，请在其完成后再删除账户。删除账户后，您仍可通过电子邮件就剩余数据提出隐私请求（第 11 项）。
+</li>
+<li>也可写信至第 11 项的地址。
+</li>
+</ul>
+</li>
+<li><strong>测试环境的备份与日志。</strong>
+<p>- <strong>备份：</strong> 测试环境使用 Supabase 的 <strong>Free</strong> 套餐，不包含数据库自动备份，也不包含时间点恢复（PITR）。测试环境之外的副本见第 4 项：已暂停的首尔项目和开发者的本地副本。</p>
+<p>- <strong>日志：</strong> Supabase 保存开发者可查看的 API 日志和数据库日志的期限为 1 天；这并不意味着 Supabase 持有的其他日志或记录（例如其自身的系统日志和支持记录）都会在 1 天内删除。</p>
+<p>- <strong>登录会话</strong>（含 IP 地址和 User-Agent）会保留到过期或结束为止，并随账户删除。</p>
+<p>- 我们不承诺所有技术痕迹都会立即消失。</p>
+<p>- <strong>设备上的数据：</strong> 卸载会删除大部分数据，但 iOS 钥匙串中的设备标识符以及 iCloud 或电脑备份中的副本可能仍然保留。应用内账户删除也会删除钥匙串条目（第 8 项）。</p>
+</li>
+<li><strong>疑问与反馈。</strong> 请联系 meruno.app@gmail.com。<strong>应用内反馈功能不可用</strong>；请通过电子邮件发送反馈。
+</li>
+<li><strong>适用范围与您的权利。</strong> 本说明 <strong>独立</strong> 适用于测试应用和测试环境，<strong>不是</strong> 公开版应用的 Meruno 隐私政策。您依据适用法律（例如日本《个人信息保护法》中关于披露、更正、停止使用或删除的请求）享有的权利，不因本说明而受到限制。
+</li>
+</ol>
+</section>
+</body>
+</html>
